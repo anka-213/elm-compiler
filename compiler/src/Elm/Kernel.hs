@@ -169,7 +169,7 @@ chompTag vs es fs fpc pos end cur revChunks =
     !tagPos = plusAddr# pos (-1#)
     !word = W8# (indexWord8OffAddr# tagPos 0#)
   in
-  if word == 0x24 {-$-} then
+  if word == 0x24 {- $ -} then
     do  name <- Name.fromAddr pos newPos
         chompChunks vs es fs fpc newPos end newCur newPos $
           ElmField name : revChunks

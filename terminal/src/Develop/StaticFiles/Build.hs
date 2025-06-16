@@ -31,9 +31,12 @@ import qualified Reporting.Task as Task
 buildReactorFrontEnd :: Q Exp -- BS.ByteString
 buildReactorFrontEnd =
   fmap bsToExp $ runIO $
-  BW.withScope $ \scope ->
+  BW.withScope $ \scope -> do
+  oldDir <- Dir.getCurrentDirectory
+  putStrLn $ "Entering dir: " ++ show oldDir
   Dir.withCurrentDirectory "reactor" $
-  do  root <- Dir.getCurrentDirectory
+   do root <- Dir.getCurrentDirectory
+      putStrLn "In dir"
       runTaskUnsafe $
         do  details    <- Task.eio Exit.ReactorBadDetails $ Details.load Reporting.silent scope root
             artifacts  <- Task.eio Exit.ReactorBadBuild $ Build.fromPaths Reporting.silent root details paths

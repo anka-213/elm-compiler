@@ -34,6 +34,10 @@ buildReactorFrontEnd =
   BW.withScope $ \scope -> do
   oldDir <- Dir.getCurrentDirectory
   putStrLn $ "Entering dir: " ++ show oldDir
+  dirContents <- Dir.listDirectory oldDir
+  putStrLn $ "Dir contents: " ++ show dirContents
+  Dir.createDirectoryIfMissing False "reactor"
+  putStrLn $ "created dir: " ++ show oldDir ++ "/reactor"
   Dir.withCurrentDirectory "reactor" $
    do root <- Dir.getCurrentDirectory
       putStrLn "In dir"

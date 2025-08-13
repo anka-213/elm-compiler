@@ -472,11 +472,12 @@ isSuper super tipe =
 
 
 nameClashToDoc :: RT.Context -> L.Localizer -> ModuleName.Canonical -> Name.Name -> [Type] -> D.Doc
-nameClashToDoc ctx localizer (ModuleName.Canonical _ home) name args =
+nameClashToDoc ctx localizer (ModuleName.Canonical pkg home) name args =
   RT.apply ctx
-    (D.yellow (D.fromName home) <> D.dullyellow ("." <> D.fromName name))
+    (D.yellow (D.fromPackage pkg) <> "." <> D.yellow (D.fromName home) <> D.dullyellow ("." <> D.fromName name))
     (map (toDoc localizer RT.App) args)
 
+-- TODO: differentiate between deep and shallow name clash
 
 
 -- RECORD DIFFS

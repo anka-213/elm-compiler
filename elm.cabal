@@ -11,6 +11,15 @@ copyright: Copyright (c) 2011-present, Evan Czaplicki
 license: BSD-3-Clause
 license-file: LICENSE
 
+-- Ensure that the required reactor files are included in the source distribution, so that `elm reactor` works out of the box.
+extra-source-files: 
+    reactor/check.py,
+    reactor/elm.json,
+    reactor/assets/*.css,
+    reactor/assets/*.ico,
+    reactor/assets/*.ttf,
+    reactor/src/*.elm,
+    reactor/src/Index/*.elm
 
 executable elm
     ghc-options: -O2 -rtsopts -threaded "-with-rtsopts=-N -qg -A128m" -Wall -Werror

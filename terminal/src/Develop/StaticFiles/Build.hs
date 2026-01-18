@@ -13,6 +13,7 @@ import qualified Data.NonEmptyList as NE
 import GHC.ForeignPtr (ForeignPtr(..), ForeignPtrContents(..))
 import Language.Haskell.TH.Syntax (Q, Exp(..), Lit(..), Bytes(Bytes), runIO)
 import qualified System.Directory as Dir
+import qualified System.Environment
 import System.FilePath ((</>))
 
 import qualified BackgroundWriter as BW
@@ -32,6 +33,7 @@ buildReactorFrontEnd :: Q Exp -- BS.ByteString
 buildReactorFrontEnd =
   fmap bsToExp $ runIO $
   BW.withScope $ \scope -> do
+  System.Environment.setEnv "HOME" "/tmp/hello"
   oldDir <- Dir.getCurrentDirectory
   putStrLn $ "Entering dir: " ++ show oldDir
   dirContents <- Dir.listDirectory oldDir

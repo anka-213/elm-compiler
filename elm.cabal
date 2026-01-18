@@ -34,6 +34,8 @@ executable elm
         http-client,
         http-client-tls,
         tls < 2.0.0,
+        -- Not actually a dependency, I just want to restrict the version to make tls build succeed
+        crypton-x509 < 1.8,
         http-types,
         language-glsl,
         mtl,

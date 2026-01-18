@@ -1,0 +1,250 @@
+{
+  "lockfile_version": "1",
+  "packages": {
+    "cabal-install@latest": {
+      "last_modified": "2025-12-31T03:27:36Z",
+      "resolved": "github:NixOS/nixpkgs/f665af0cdb70ed27e1bd8f9fdfecaf451260fc55#cabal-install",
+      "source": "devbox-search",
+      "version": "3.16.0.0",
+      "systems": {
+        "aarch64-darwin": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/cnalggivkd28rfjnz1mr6mc63mgmagfd-cabal-install-3.16.0.0",
+              "default": true
+            }
+          ],
+          "store_path": "/nix/store/cnalggivkd28rfjnz1mr6mc63mgmagfd-cabal-install-3.16.0.0"
+        },
+        "aarch64-linux": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/2yzcl5d38r4i2zrml7ng3k6gmwgyfdl6-cabal-install-3.16.0.0",
+              "default": true
+            }
+          ],
+          "store_path": "/nix/store/2yzcl5d38r4i2zrml7ng3k6gmwgyfdl6-cabal-install-3.16.0.0"
+        },
+        "x86_64-darwin": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/72bpnjc14w7sk08dqjwnapx74shgcv6i-cabal-install-3.16.0.0",
+              "default": true
+            }
+          ],
+          "store_path": "/nix/store/72bpnjc14w7sk08dqjwnapx74shgcv6i-cabal-install-3.16.0.0"
+        },
+        "x86_64-linux": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/4374vb999fh9076rph9qw3fw85y1vf28-cabal-install-3.16.0.0",
+              "default": true
+            }
+          ],
+          "store_path": "/nix/store/4374vb999fh9076rph9qw3fw85y1vf28-cabal-install-3.16.0.0"
+        }
+      }
+    },
+    "ghc@latest": {
+      "last_modified": "2025-12-31T03:27:36Z",
+      "plugin_version": "0.0.2",
+      "resolved": "github:NixOS/nixpkgs/f665af0cdb70ed27e1bd8f9fdfecaf451260fc55#ghc",
+      "source": "devbox-search",
+      "version": "9.10.3",
+      "systems": {
+        "aarch64-darwin": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/agr4b4lxmf2gy378nyyy3pv5qlzidgv9-ghc-9.10.3",
+              "default": true
+            },
+            {
+              "name": "doc",
+              "path": "/nix/store/iih55466y47csalyrrwlcdkhni2f2ild-ghc-9.10.3-doc"
+            }
+          ],
+          "store_path": "/nix/store/agr4b4lxmf2gy378nyyy3pv5qlzidgv9-ghc-9.10.3"
+        },
+        "aarch64-linux": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/2ak68bhm712dikfqp956zbgsanklq5lh-ghc-9.10.3",
+              "default": true
+            },
+            {
+              "name": "doc",
+              "path": "/nix/store/hs9a96iz1m3bx3gsx3wcm3fz3vi4ph8v-ghc-9.10.3-doc"
+            }
+          ],
+          "store_path": "/nix/store/2ak68bhm712dikfqp956zbgsanklq5lh-ghc-9.10.3"
+        },
+        "x86_64-darwin": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/vf59blqvlibbnfjr3hlvj3rld2kqnrmx-ghc-9.10.3",
+              "default": true
+            },
+            {
+              "name": "doc",
+              "path": "/nix/store/64fvnq1m5czwbpjax62asdnkp4k7vkiq-ghc-9.10.3-doc"
+            }
+          ],
+          "store_path": "/nix/store/vf59blqvlibbnfjr3hlvj3rld2kqnrmx-ghc-9.10.3"
+        },
+        "x86_64-linux": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/wdf6jr66b5ydx5jrfvixbxdpj8hgg2w9-ghc-9.10.3",
+              "default": true
+            },
+            {
+              "name": "doc",
+              "path": "/nix/store/p7n6xmdv1g06krwpzq69il0qqsq7ax6i-ghc-9.10.3-doc"
+            }
+          ],
+          "store_path": "/nix/store/wdf6jr66b5ydx5jrfvixbxdpj8hgg2w9-ghc-9.10.3"
+        }
+      }
+    },
+    "github:NixOS/nixpkgs/nixpkgs-unstable": {
+      "last_modified": "2026-01-17T14:47:01Z",
+      "resolved": "github:NixOS/nixpkgs/3327b113f2ef698d380df83fbccefad7e83d7769?lastModified=1768661221&narHash=sha256-MJwOjrIISfOpdI9x4C%2B5WFQXvHtOuj5mqLZ4TMEtk1M%3D"
+    },
+    "haskell-language-server@latest": {
+      "last_modified": "2025-12-31T03:27:36Z",
+      "resolved": "github:NixOS/nixpkgs/f665af0cdb70ed27e1bd8f9fdfecaf451260fc55#haskell-language-server",
+      "source": "devbox-search",
+      "version": "2.12.0.0",
+      "systems": {
+        "aarch64-darwin": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/0yhai7w85bzrqzfngi1ckxfm0g9bzr6f-haskell-language-server-2.12.0.0",
+              "default": true
+            }
+          ],
+          "store_path": "/nix/store/0yhai7w85bzrqzfngi1ckxfm0g9bzr6f-haskell-language-server-2.12.0.0"
+        },
+        "aarch64-linux": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/s51sjrfigmh4gvr9cl4m0ay5jd9yl7y2-haskell-language-server-2.12.0.0",
+              "default": true
+            }
+          ],
+          "store_path": "/nix/store/s51sjrfigmh4gvr9cl4m0ay5jd9yl7y2-haskell-language-server-2.12.0.0"
+        },
+        "x86_64-darwin": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/fi58bja5xsy6adylkdnayhd6bdgx50m1-haskell-language-server-2.12.0.0",
+              "default": true
+            }
+          ],
+          "store_path": "/nix/store/fi58bja5xsy6adylkdnayhd6bdgx50m1-haskell-language-server-2.12.0.0"
+        },
+        "x86_64-linux": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/fzphyd9b8fg8cm79w69ridda4mg8qrng-haskell-language-server-2.12.0.0",
+              "default": true
+            }
+          ],
+          "store_path": "/nix/store/fzphyd9b8fg8cm79w69ridda4mg8qrng-haskell-language-server-2.12.0.0"
+        }
+      }
+    },
+    "zlib@latest": {
+      "last_modified": "2026-01-11T16:44:50Z",
+      "resolved": "github:NixOS/nixpkgs/4d113fe1f7bb454435a5cabae6cd283e64191bb7#zlib",
+      "source": "devbox-search",
+      "version": "1.3.1",
+      "systems": {
+        "aarch64-darwin": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/2m8z1qbn9ixxr1cmw9k9bzbcry5y2rwm-zlib-1.3.1",
+              "default": true
+            },
+            {
+              "name": "dev",
+              "path": "/nix/store/2r0ifznmck9zchmh5n3615ib5ksb95vq-zlib-1.3.1-dev"
+            },
+            {
+              "name": "static",
+              "path": "/nix/store/76im8j951j40dfwg59175mkdk58ji824-zlib-1.3.1-static"
+            }
+          ],
+          "store_path": "/nix/store/2m8z1qbn9ixxr1cmw9k9bzbcry5y2rwm-zlib-1.3.1"
+        },
+        "aarch64-linux": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/l6i35y2hlmdz0hvz690h3k4ilq9ahhzy-zlib-1.3.1",
+              "default": true
+            },
+            {
+              "name": "dev",
+              "path": "/nix/store/vpj7nxx7l4qkaqh91fwxk2d5jvi5i6v3-zlib-1.3.1-dev"
+            },
+            {
+              "name": "static",
+              "path": "/nix/store/9dq2v4r9ggc0v20dcg6rm449bp94wvk4-zlib-1.3.1-static"
+            }
+          ],
+          "store_path": "/nix/store/l6i35y2hlmdz0hvz690h3k4ilq9ahhzy-zlib-1.3.1"
+        },
+        "x86_64-darwin": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/l6rgahdkcyid3m6hq6hwxmz225gbxb51-zlib-1.3.1",
+              "default": true
+            },
+            {
+              "name": "dev",
+              "path": "/nix/store/00xgrzf29vdnr4yf63pfvklj4bhmbzd5-zlib-1.3.1-dev"
+            },
+            {
+              "name": "static",
+              "path": "/nix/store/nxi9lpdp93bq7jarfbmxfs13y1bg2li4-zlib-1.3.1-static"
+            }
+          ],
+          "store_path": "/nix/store/l6rgahdkcyid3m6hq6hwxmz225gbxb51-zlib-1.3.1"
+        },
+        "x86_64-linux": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/c2qsgf2832zi4n29gfkqgkjpvmbmxam6-zlib-1.3.1",
+              "default": true
+            },
+            {
+              "name": "dev",
+              "path": "/nix/store/srnvjrr38j7xmpcmjpndd6mw31lsfjrl-zlib-1.3.1-dev"
+            },
+            {
+              "name": "static",
+              "path": "/nix/store/ln4vrljd3xnzs4d5dqy2rg3531jv2j2q-zlib-1.3.1-static"
+            }
+          ],
+          "store_path": "/nix/store/c2qsgf2832zi4n29gfkqgkjpvmbmxam6-zlib-1.3.1"
+        }
+      }
+    }
+  }
+}

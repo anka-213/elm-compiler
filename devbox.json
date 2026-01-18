@@ -1,0 +1,25 @@
+{
+  "$schema": "https://raw.githubusercontent.com/jetify-com/devbox/0.14.2/.schema/devbox.schema.json",
+  "packages": {
+    "cabal-install": "latest",
+    "ghc": {
+      "version": "latest"
+    },
+    "zlib": {
+      "version": "latest"
+    },
+    "haskell-language-server": "latest"
+  },
+  "shell": {
+    "init_hook": [
+      "export C_INCLUDE_PATH=$DEVBOX_PACKAGES_DIR/include:$C_INCLUDE_PATH",
+      "export LIBRARY_PATH=$DEVBOX_PACKAGES_DIR/lib:$LIBRARY_PATH",
+      "export LD_LIBRARY_PATH=$DEVBOX_PACKAGES_DIR/lib:$LD_LIBRARY_PATH"
+    ],
+    "scripts": {
+      "test": [
+        "echo \"Error: no test specified\" && exit 1"
+      ]
+    }
+  }
+}

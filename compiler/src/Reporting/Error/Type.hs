@@ -675,7 +675,7 @@ toExprReport source localizer exprRegion category tipe expected =
             TypedCaseBranch index -> D.ordinal index <> " branch of this `case` expression:"
             TypedBody             -> "body of the `" <> Name.toChars name <> "` definition:"
             TypedTupleField index -> D.ordinal index <> " field of this tuple:"
-            TypedRecordField name -> "`" <> Name.toChars name <> "` field of this record:"
+            TypedRecordField fld  -> "`" <> Name.toChars fld <> "` field of this record:"
 
         itIs =
           case subContext of

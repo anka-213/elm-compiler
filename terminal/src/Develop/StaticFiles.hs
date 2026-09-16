@@ -69,3 +69,4 @@ codeFont :: BS.ByteString; codeFont = $(Literals.file ("reactor" </> "assets" </
 sansFont :: BS.ByteString; sansFont = $(Literals.file ("reactor" </> "assets" </> "source-sans-pro.ttf"))
 favicon  :: BS.ByteString; favicon  = $(Literals.file ("reactor" </> "assets" </> "favicon.ico"))
 
+

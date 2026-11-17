@@ -6,7 +6,8 @@
       "version": "latest"
     },
     "zlib": {
-      "version": "latest"
+      "version": "latest",
+      "outputs": ["out", "dev"]
     },
     "haskell-language-server": "latest"
   },

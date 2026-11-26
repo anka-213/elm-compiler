@@ -1,3 +1,4 @@
+{-# LANGUAGE QuasiQuotes #-}
 module Generate.Mode
   ( Mode(..)
   , ShortNames(..)
@@ -122,6 +123,10 @@ isDebug mode =
 -- An alias -- a global defined as another global or as a kernel function
 -- -- is called like the definition it names. That is why each entry says
 -- whose code it calls: a call to `rect = Rect` builds a `Rect`.
+--
+-- One kind of value that is not a function definition is called through
+-- `f` as well: an Html element function such as `div`, whose value is an
+-- F2 that elm/virtual-dom builds at startup (see elementFunctions).
 
 
 type Callees =
@@ -131,6 +136,7 @@ type Callees =
 data Callee
   = Function Opt.Global Int             -- the bare function of this global, of this many parameters (1..9)
   | Kernel Module.Kernel N.Name Int     -- a kernel function in F2..F9, of this many parameters (2..9)
+  | Wrapper Opt.Global Int              -- a global whose value is an F2..F9 wrapper of this arity
   | Ctor Opt.Global Index.ZeroBased Int -- a constructor with this many fields (1+)
   | Tag Opt.Global Int                  -- a structural variant tag with this many fields (1+)
 
@@ -145,8 +151,8 @@ callee mode global =
 callees :: Map.Map Opt.Global Opt.Node -> Callees
 callees nodes =
   let
-    definitions = Map.foldrWithKey addNode Map.empty nodes
     kernels = kernelArities nodes
+    definitions = Map.union (Map.foldrWithKey addNode Map.empty nodes) (elementFunctions nodes kernels)
     aliases = Map.mapMaybeWithKey (\global _ -> aliasCallee nodes definitions kernels Set.empty global) nodes
   in
   Map.union definitions aliases
@@ -191,6 +197,45 @@ addFunction global arity table =
     Map.insert global (Function global arity) table
   else
     table
+
+
+-- `Html.div = Elm.Kernel.VirtualDom.node "div"`, and every other element
+-- function, is the F2 that `_VirtualDom_nodeNS` returns for its tag:
+--
+--     var _VirtualDom_nodeNS = F2(function(namespace, tag)
+--     {
+--         return F2(function(factList, kidList) { ... });
+--     });
+--     var _VirtualDom_node = _VirtualDom_nodeNS(undefined);
+--
+-- That arity lives inside a kernel function body, which nothing reads, so
+-- it is written down here. It holds for elm/virtual-dom 1.0.x and
+-- webbhuset's fork of it. As a guard, the kernel scan must also have found
+-- `_VirtualDom_nodeNS` as an F2 that no kernel code redeclares or assigns;
+-- a kernel that changes what `node` returns in some other way must change
+-- this too.
+elementFunctions :: Map.Map Opt.Global Opt.Node -> KernelArities -> Callees
+elementFunctions nodes kernels =
+  if Map.lookup (K.kernelKey Module.kernel_vdom [N.ascii|nodeNS|]) kernels == Just 2 then
+    Map.mapMaybeWithKey elementFunction nodes
+  else
+    Map.empty
+
+
+elementFunction :: Opt.Global -> Opt.Node -> Maybe Callee
+elementFunction global node =
+  case node of
+    Opt.Define (Opt.Call (Opt.VarKernel kernel name) [_]) _ | isVirtualDomNode kernel name ->
+      Just (Wrapper global 2)
+
+    _ ->
+      Nothing
+
+
+isVirtualDomNode :: Module.Kernel -> N.Name -> Bool
+isVirtualDomNode kernel name =
+  Module.kernelToString kernel == Module.kernelToString Module.kernel_vdom
+    && name == [N.ascii|node|]
 
 
 -- The entry of the definition an alias names, following aliases of

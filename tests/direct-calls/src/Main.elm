@@ -6,6 +6,7 @@ and to top-level aliases of functions and constructors. Each entry of
 JavaScript.
 -}
 
+import Html
 import Json.Decode as Decode
 
 
@@ -80,6 +81,28 @@ field =
     Decode.field
 
 
+{-| Builds an element at run time: `Html.div` is the value of a kernel call,
+an F2 wrapper, not a function definition.
+-}
+htmlBuilt : Int -> String
+htmlBuilt n =
+    let
+        _ =
+            Html.div [] [ Html.text (String.fromInt n) ]
+
+        _ =
+            myDiv [] [ Html.text (String.fromInt n) ]
+    in
+    "html built"
+
+
+{-| An alias of an element function.
+-}
+myDiv : List (Html.Attribute msg) -> List (Html.Html msg) -> Html.Html msg
+myDiv =
+    Html.div
+
+
 decoded : String
 decoded =
     case
@@ -128,6 +151,9 @@ results =
     -- kernel function given more arguments than it has parameters:
     -- String.foldl takes three and returns a function here
     , String.fromInt (String.foldl (\_ f -> \n -> f n + 1) identity "abc" 10)
+
+    -- an element function, the value of a kernel call
+    , htmlBuilt 1
 
     -- partial application of a kernel function keeps working
     , String.join "," (List.map (String.fromInt << modBy 3) [ 4, 5, 6 ])

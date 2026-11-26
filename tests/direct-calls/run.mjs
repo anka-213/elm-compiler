@@ -24,7 +24,7 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const elm = path.resolve(process.argv[2] ?? "whelm");
 
 // What the program sends through its `report` port.
-const expected = ["2", "3", "True", "3", "123", "456", "3", "12", "same tag", "13", "1,2,0"];
+const expected = ["2", "3", "True", "3", "123", "456", "3", "12", "same tag", "13", "html built", "1,2,0"];
 
 // In the output: the call forms this test is about.
 const present = [
@@ -32,6 +32,8 @@ const present = [
   "_String_startsWith.f(",
   "_Json_decodeField.f(",
   "_String_foldl.f(",
+  // attributes first, then children, for Html.div and its alias myDiv
+  "$elm$html$Html$div.f(_List_Nil,_List_fromArray([$elm$html$Html$text($elm$core$String$fromInt(n))]))",
   "$author$project$Main$fn$add3(4, 5, 6)",
   "$author$project$Main$adder(1)(2)",
 ];
@@ -43,6 +45,8 @@ const absent = [
   /A2\(\$elm\$core\$String\$startsWith,/,
   /A2\(\$elm\$json\$Json\$Decode\$field,/,
   /A[34]\(\$elm\$core\$String\$foldl,/,
+  /A2\(\$elm\$html\$Html\$div,/,
+  /\$author\$project\$Main\$myDiv\.f\(/,
 ];
 
 // The compiled file, or undefined after recording the failed build as a

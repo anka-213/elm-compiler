@@ -518,9 +518,10 @@ generateCallHelp mode func args =
 
 -- A call to a global whose definition is known (see Mode.Callees) goes
 -- straight to the bare function when it has enough arguments; any extra
--- ones are applied to the result. For a kernel function the bare function
--- is the `f` its F2..F9 wrapper keeps. A saturated constructor application
--- is the object itself. Anything else goes through A2..A9.
+-- ones are applied to the result. For a kernel function, and for a global
+-- whose value is an F2..F9 wrapper (an Html element function), the bare
+-- function is the `f` the wrapper keeps. A saturated constructor
+-- application is the object itself. Anything else goes through A2..A9.
 generateGlobalCall :: Mode.Mode -> ModuleName.Canonical -> N.Name -> [JS.Expr] -> JS.Expr
 generateGlobalCall mode home name args =
   case Mode.callee mode (Opt.Global home name) of
@@ -528,18 +529,14 @@ generateGlobalCall mode home name args =
       let
         direct =
           if arity == 1 then JsName.fromGlobal fnHome fnName else JsName.fromDirect fnHome fnName
-
-        (now, later) = splitAt arity args
       in
-      generateNormalCall (JS.Call (JS.Ref direct) now) later
+      callBare (JS.Ref direct) arity args
 
     Just (Mode.Kernel kernelHome kernelName arity) | length args >= arity ->
-      let
-        bare = JS.Access (JS.Ref (JsName.fromKernel kernelHome kernelName)) (JsName.fromLocal [N.ascii|f|])
+      callBare (wrappedFunction (JS.Ref (JsName.fromKernel kernelHome kernelName))) arity args
 
-        (now, later) = splitAt arity args
-      in
-      generateNormalCall (JS.Call bare now) later
+    Just (Mode.Wrapper (Opt.Global wrapperHome wrapperName) arity) | length args >= arity ->
+      callBare (wrappedFunction (JS.Ref (JsName.fromGlobal wrapperHome wrapperName))) arity args
 
     Just (Mode.Ctor (Opt.Global ctorHome ctorName) index arity) | length args == arity ->
       ctorObject (ctorTag mode ctorHome ctorName index) args
@@ -549,6 +546,22 @@ generateGlobalCall mode home name args =
 
     _ ->
       generateNormalCall (JS.Ref (JsName.fromGlobal home name)) args
+
+
+-- Calls a bare function of this arity with the first arguments, and
+-- applies any others to its result.
+callBare :: JS.Expr -> Int -> [JS.Expr] -> JS.Expr
+callBare bare arity args =
+  let
+    (now, later) = splitAt arity args
+  in
+  generateNormalCall (JS.Call bare now) later
+
+
+-- The bare function an F2..F9 wrapper keeps in its `f` property.
+wrappedFunction :: JS.Expr -> JS.Expr
+wrappedFunction wrapper =
+  JS.Access wrapper (JsName.fromLocal [N.ascii|f|])
 
 
 generateNormalCall :: JS.Expr -> [JS.Expr] -> JS.Expr

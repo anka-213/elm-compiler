@@ -335,6 +335,13 @@ _Json_decodeField.f('id', decoder)              // was A2($elm$json$Json$Decode$
   (`__DEBUG`/`__PROD`).
 - A top-level alias, such as `field = Json.Decode.field` or `rect = Rect`,
   is called like the definition it names, through any number of aliases.
+- `Html` element functions (`div = Elm.Kernel.VirtualDom.node "div"`) are
+  the F2 that elm/virtual-dom's `node` returns, so `div attrs kids`
+  becomes `$elm$html$Html$div.f(attrs, kids)`. That is a special case in
+  the compiler, for definitions of the form `Elm.Kernel.VirtualDom.node
+  <tag>`. Still through A2: Svg elements (built through `nodeNS`),
+  `Html.node` and `VirtualDom.node` called with a tag, and keyed elements
+  (`Html.Keyed`).
 - Partial application, higher-order use, and calls written inside kernel
   code keep going through the wrapped name, so nothing observable changes;
   it is the same idea as

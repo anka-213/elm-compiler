@@ -320,14 +320,24 @@ $author$project$Lib$fn$scale(2, shape)          // was A2($author$project$Lib$sc
 $author$project$Lib$fn$adder(1, 2)(3)           // was A3($author$project$Lib$adder, 1, 2, 3)
 {$: 1, a: k * w, b: k * h}                      // was A2($author$project$Lib$Rect, k * w, k * h)
 _List_Cons(x, xs)                               // was A2($elm$core$List$cons, x, xs)
+_Json_decodeField.f('id', decoder)              // was A2($elm$json$Json$Decode$field, 'id', decoder)
 ```
 
 - Applies to top-level functions in every package, tail-recursive
   functions, functions in mutually recursive groups, constructors and
   structural variant tags. A call with more arguments than parameters
   calls the bare function and applies the rest to its result.
-- Partial application, higher-order use and kernel code keep going through
-  the wrapped name, so nothing observable changes; it is the same idea as
+- Kernel functions defined as `var _X = F2(function ...` (two to nine
+  parameters) are called through the bare function their wrapper keeps in
+  `f`. Kernel source is read as text for this, so a kernel name that any
+  kernel module in the program defines a second time or assigns to is
+  left alone, as is one defined separately for dev and `--optimize`
+  (`__DEBUG`/`__PROD`).
+- A top-level alias, such as `field = Json.Decode.field` or `rect = Rect`,
+  is called like the definition it names, through any number of aliases.
+- Partial application, higher-order use, and calls written inside kernel
+  code keep going through the wrapped name, so nothing observable changes;
+  it is the same idea as
   the "applying functions directly" transformation in
   [elm-optimize-level-2](https://github.com/mdgriffith/elm-optimize-level-2/blob/master/notes/transformations.md),
   done where the arity of every definition is already known.

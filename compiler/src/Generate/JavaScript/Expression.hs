@@ -518,25 +518,34 @@ generateCallHelp mode func args =
 
 -- A call to a global whose definition is known (see Mode.Callees) goes
 -- straight to the bare function when it has enough arguments; any extra
--- ones are applied to the result. A saturated constructor application is
--- the object itself. Anything else goes through A2..A9.
+-- ones are applied to the result. For a kernel function the bare function
+-- is the `f` its F2..F9 wrapper keeps. A saturated constructor application
+-- is the object itself. Anything else goes through A2..A9.
 generateGlobalCall :: Mode.Mode -> ModuleName.Canonical -> N.Name -> [JS.Expr] -> JS.Expr
 generateGlobalCall mode home name args =
   case Mode.callee mode (Opt.Global home name) of
-    Just (Mode.Function arity) | length args >= arity ->
+    Just (Mode.Function (Opt.Global fnHome fnName) arity) | length args >= arity ->
       let
         direct =
-          if arity == 1 then JsName.fromGlobal home name else JsName.fromDirect home name
+          if arity == 1 then JsName.fromGlobal fnHome fnName else JsName.fromDirect fnHome fnName
 
         (now, later) = splitAt arity args
       in
       generateNormalCall (JS.Call (JS.Ref direct) now) later
 
-    Just (Mode.Ctor index arity) | length args == arity ->
-      ctorObject (ctorTag mode home name index) args
+    Just (Mode.Kernel kernelHome kernelName arity) | length args >= arity ->
+      let
+        bare = JS.Access (JS.Ref (JsName.fromKernel kernelHome kernelName)) (JsName.fromLocal [N.ascii|f|])
 
-    Just (Mode.Tag arity) | length args == arity ->
-      ctorObject (JS.String (tagNameToBuilder home name)) args
+        (now, later) = splitAt arity args
+      in
+      generateNormalCall (JS.Call bare now) later
+
+    Just (Mode.Ctor (Opt.Global ctorHome ctorName) index arity) | length args == arity ->
+      ctorObject (ctorTag mode ctorHome ctorName index) args
+
+    Just (Mode.Tag (Opt.Global tagHome tagName) arity) | length args == arity ->
+      ctorObject (JS.String (tagNameToBuilder tagHome tagName)) args
 
     _ ->
       generateNormalCall (JS.Ref (JsName.fromGlobal home name)) args

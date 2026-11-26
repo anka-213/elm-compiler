@@ -355,6 +355,14 @@ _Json_decodeField.f('id', decoder)              // was A2($elm$json$Json$Decode$
   gains a second definition, and a small program grew by about three
   percent after minification and gzip. The saving from dropped `A2(`
   wrappers only offsets that in code with many saturated calls.
+- The wrapped definitions (and constructors and tags) are marked
+  `/* @__PURE__ */`, so a minifier that honours the annotation can drop
+  the ones nothing uses as a value. esbuild's `--pure:F2` can't do that,
+  since it only applies to global names. Measured on one large worker in
+  ES module output, minified with esbuild: about two thirds of the
+  wrappers removed, 2.6% off the gzipped bundle. Not checked for the
+  default IIFE output, where the definitions sit inside a function. Each
+  annotation adds 16 bytes to unminified output.
 - Code-splitting chunks receive the `$fn$` names they call through the
   same scope object as everything else.
 

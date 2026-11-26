@@ -34,6 +34,9 @@ const present = [
   "_String_foldl.f(",
   // attributes first, then children, for Html.div and its alias myDiv
   "$elm$html$Html$div.f(_List_Nil,_List_fromArray([$elm$html$Html$text($elm$core$String$fromInt(n))]))",
+  // wrappers marked pure, so a minifier can drop the ones nothing uses
+  "$author$project$Main$add3 = /* @__PURE__ */ F3($author$project$Main$fn$add3);",
+  "$author$project$Main$Rect = /* @__PURE__ */ F2(",
   "$author$project$Main$fn$add3(4, 5, 6)",
   "$author$project$Main$adder(1)(2)",
 ];
@@ -122,6 +125,19 @@ for (const [mode, flags] of [["dev", []], ["--optimize", ["--optimize"]]]) {
     await check(`${mode}: no ${pattern.source}`, () => {
       const found = flat.match(new RegExp(pattern.source + "[^)]{0,60}"));
       if (found) throw new Error(`found ${found[0]}`);
+    });
+  }
+}
+
+// The source map names each function by reading its definition's text, so an
+// annotated wrapper must still be recognised: the constructor Rect has two
+// fields, so its definition is `var … = /* @__PURE__ */ F2(`.
+const mapped = await compile(dir, ["--optimize", "--sourcemap"], "main-map.js");
+if (mapped) {
+  const names = JSON.parse(fs.readFileSync(mapped + ".map", "utf8")).names;
+  for (const name of ["Main.Rect", "Main.add3"]) {
+    await check(`source map names ${name}`, () => {
+      if (!names.includes(name)) throw new Error(`not among ${names.length} names`);
     });
   }
 }

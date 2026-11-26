@@ -285,7 +285,7 @@ generateCtor mode (Opt.Global home name) index arity =
     argNames =
       Index.indexedMap (\i _ -> JsName.fromIndex i) [1 .. arity]
   in
-  generateFunction argNames $ JsExpr $
+  generateFunctionWith JS.PureCall argNames $ JsExpr $
     ctorObject (ctorTag mode home name index) (map JS.Ref argNames)
 
 
@@ -330,7 +330,7 @@ generateTagCtor (Opt.Global home name) arity =
     argNames =
       Index.indexedMap (\i _ -> JsName.fromIndex i) [1 .. arity]
   in
-  generateFunction argNames $ JsExpr $
+  generateFunctionWith JS.PureCall argNames $ JsExpr $
     ctorObject (JS.String (tagNameToBuilder home name)) (map JS.Ref argNames)
 
 
@@ -410,11 +410,18 @@ regionToJsExpr (A.Region start end) =
 
 
 generateFunction :: [JsName.Name] -> Code -> Code
-generateFunction args body =
+generateFunction =
+  generateFunctionWith JS.Call
+
+
+-- With JS.PureCall, the F2..F9 wrapper is marked as a call a minifier may
+-- drop when nothing uses its result; see generateTopLevelFunction.
+generateFunctionWith :: (JS.Expr -> [JS.Expr] -> JS.Expr) -> [JsName.Name] -> Code -> Code
+generateFunctionWith call args body =
   case IntMap.lookup (length args) funcHelpers of
     Just helper ->
       JsExpr $
-        JS.Call helper
+        call helper
           [ JS.Function Nothing args $
               codeToStmtList body
           ]
@@ -446,6 +453,11 @@ funcHelpers =
 -- These are separate statements rather than one `var a = .., b = ..;`:
 -- the chunk scanner (Generate.JavaScript.Scope) only counts a definition
 -- that starts its own line.
+--
+-- The wrapper is often unused, when every call goes to the bare function.
+-- Its F2..F9 call is marked `/* @__PURE__ */` so that a minifier can drop
+-- it then: F2 is declared inside the bundle, so flags like esbuild's
+-- `--pure:F2`, which only apply to global names, can't.
 
 
 generateTopLevel :: Mode.Mode -> Opt.Global -> Opt.Expr -> [JS.Stmt]
@@ -472,7 +484,7 @@ generateTopLevelFunction (Opt.Global home name) args body =
     direct = JsName.fromDirect home name
   in
   [ JS.Var direct (JS.Function Nothing args (codeToStmtList body))
-  , JS.Var (JsName.fromGlobal home name) (JS.Call (funcHelpers IntMap.! length args) [JS.Ref direct])
+  , JS.Var (JsName.fromGlobal home name) (JS.PureCall (funcHelpers IntMap.! length args) [JS.Ref direct])
   ]
 
 
